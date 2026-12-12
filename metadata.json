@@ -1,6 +1,6 @@
 {
-  "name": "寶可夢：屬性相剋大冒險 (1996 Retro)",
-  "description": "重現 1996 年 Game Boy 經典掌機風格的寶可夢屬性相剋冒險遊戲，具備 8-Bit 復古晶片音效、完整關卡相剋戰鬥與名人堂登錄。",
+  "name": "像素靈獸：元素相剋大冒險",
+  "description": "原創復古掌機風格的靈獸元素相剋冒險遊戲，具備 8-Bit 晶片音效、完整關卡相剋戰鬥與榮耀殿堂登錄。",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

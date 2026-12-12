@@ -1,9 +1,9 @@
 import React from 'react';
 import { Volume2, VolumeX, BookOpen, GraduationCap, Sparkles, Monitor } from 'lucide-react';
-import { PaletteTheme, ScreenPalette } from '../types/pokemon';
+import { PaletteTheme, ScreenPalette } from '../types/beast';
 import { sound } from '../utils/audio';
 
-interface GameBoyCaseProps {
+interface HandheldCaseProps {
   children: React.ReactNode;
   theme: PaletteTheme;
   currentPalette: ScreenPalette;
@@ -19,7 +19,7 @@ interface GameBoyCaseProps {
   onPressB?: () => void;
 }
 
-export const GameBoyCase: React.FC<GameBoyCaseProps> = ({
+export const HandheldCase: React.FC<HandheldCaseProps> = ({
   children,
   theme,
   currentPalette,
@@ -94,12 +94,12 @@ export const GameBoyCase: React.FC<GameBoyCaseProps> = ({
         </div>
       </div>
 
-      {/* Game Boy Classic Handheld Shell */}
+      {/* Original handheld shell */}
       <div
-        className="relative rounded-t-2xl rounded-bl-2xl rounded-br-[65px] p-5 sm:p-6 shadow-[0_20px_50px_rgba(0,0,0,0.8),inset_0_2px_4px_rgba(255,255,255,0.4)] border-4 transition-colors duration-300"
+        className="relative rounded-[28px] p-5 sm:p-6 shadow-[0_20px_50px_rgba(0,0,0,0.8),inset_0_2px_4px_rgba(255,255,255,0.4)] border-4 transition-colors duration-300"
         style={{
-          backgroundColor: currentPalette === 'dmg' ? '#c4cfa1' : currentPalette === 'pocket' ? '#c8cbd0' : currentPalette === 'color' ? '#43346d' : '#8c1d28',
-          borderColor: currentPalette === 'dmg' ? '#8f9972' : currentPalette === 'pocket' ? '#8a8d94' : currentPalette === 'color' ? '#2d224b' : '#570d14',
+          backgroundColor: currentPalette === 'pea' ? '#c4cfa1' : currentPalette === 'mono' ? '#c8cbd0' : currentPalette === 'vivid' ? '#43346d' : '#8c1d28',
+          borderColor: currentPalette === 'pea' ? '#8f9972' : currentPalette === 'mono' ? '#8a8d94' : currentPalette === 'vivid' ? '#2d224b' : '#570d14',
         }}
       >
         {/* Top Edge Decorative Grooves */}
@@ -114,13 +114,13 @@ export const GameBoyCase: React.FC<GameBoyCaseProps> = ({
         </div>
 
         {/* Screen Bezel Section */}
-        <div className="bg-[#414838] p-4 rounded-t-xl rounded-bl-xl rounded-br-[32px] shadow-[inset_0_4px_10px_rgba(0,0,0,0.6)] border-2 border-black/40">
+        <div className="bg-[#23262e] p-4 rounded-2xl shadow-[inset_0_4px_10px_rgba(0,0,0,0.6)] border-2 border-black/40">
           {/* Header over screen with stripes and battery led */}
           <div className="flex justify-between items-center mb-2 px-1 text-[11px] font-mono font-black tracking-wider text-[#a0a892]">
             <div className="flex items-center gap-1.5">
-              <span className="h-0.5 w-4 bg-[#8b1d3d] inline-block" />
-              <span className="h-0.5 w-4 bg-[#2b4c80] inline-block" />
-              <span className="text-[10px] tracking-tight">DOT MATRIX WITH STEREO SOUND</span>
+              <span className="h-0.5 w-4 bg-[#ff9e3d] inline-block" />
+              <span className="h-0.5 w-4 bg-[#3dd6c4] inline-block" />
+              <span className="text-[10px] tracking-tight">MONO LCD · PIXEL BEASTS</span>
             </div>
 
             <div className="flex items-center gap-1 text-[10px]">
@@ -139,12 +139,12 @@ export const GameBoyCase: React.FC<GameBoyCaseProps> = ({
         {/* Brand Inscription */}
         <div className="flex items-center justify-between mt-3 px-2">
           <div className="font-extrabold tracking-wider text-xs sm:text-sm font-sans italic opacity-75 text-neutral-800 drop-shadow-xs">
-            Nintendo <span className="font-mono text-sm tracking-normal font-black not-italic ml-1">GAME BOY<span className="text-[10px] align-super">TM</span></span>
+            PIXEL <span className="font-mono text-sm tracking-normal font-black not-italic ml-1">BEASTS</span>
           </div>
 
           {/* Palette Selector Dropdown */}
           <div className="flex items-center gap-1">
-            {(['dmg', 'pocket', 'color', 'crimson'] as ScreenPalette[]).map((p) => (
+            {(['pea', 'mono', 'vivid', 'ember'] as ScreenPalette[]).map((p) => (
               <button
                 key={p}
                 onClick={() => {
@@ -157,11 +157,11 @@ export const GameBoyCase: React.FC<GameBoyCaseProps> = ({
                 }`}
                 style={{
                   backgroundColor:
-                    p === 'dmg'
+                    p === 'pea'
                       ? '#9bbc0f'
-                      : p === 'pocket'
+                      : p === 'mono'
                       ? '#e6e6e6'
-                      : p === 'color'
+                      : p === 'vivid'
                       ? '#99e2b4'
                       : '#fcd5ce',
                 }}
@@ -223,7 +223,7 @@ export const GameBoyCase: React.FC<GameBoyCaseProps> = ({
           </div>
 
           {/* Action B / A Buttons */}
-          <div className="flex gap-4 -rotate-25 mt-2">
+          <div className="flex gap-4 mt-2">
             {/* Button B */}
             <div className="flex flex-col items-center">
               <button
@@ -231,11 +231,11 @@ export const GameBoyCase: React.FC<GameBoyCaseProps> = ({
                   sound.sfxCancel();
                   onPressB?.();
                 }}
-                className="w-10 h-10 rounded-full bg-[#8e1b3e] active:bg-[#68112c] shadow-[2px_4px_6px_rgba(0,0,0,0.6),inset_0_1px_2px_rgba(255,255,255,0.3)] border border-[#520a20] active:translate-y-0.5 active:shadow-[1px_2px_3px_rgba(0,0,0,0.6)] transition-all flex items-center justify-center cursor-pointer"
+                className="w-10 h-10 rounded-full bg-[#1e88e5] active:bg-[#1565c0] shadow-[2px_4px_6px_rgba(0,0,0,0.6),inset_0_1px_2px_rgba(255,255,255,0.3)] border border-[#520a20] active:translate-y-0.5 active:shadow-[1px_2px_3px_rgba(0,0,0,0.6)] transition-all flex items-center justify-center cursor-pointer"
               >
                 <div className="w-7 h-7 rounded-full bg-gradient-to-br from-white/20 to-transparent" />
               </button>
-              <span className="text-[11px] font-black mt-1 font-mono text-neutral-800 rotate-25">
+              <span className="text-[11px] font-black mt-1 font-mono text-neutral-800">
                 B
               </span>
             </div>
@@ -247,11 +247,11 @@ export const GameBoyCase: React.FC<GameBoyCaseProps> = ({
                   sound.sfxSelect();
                   onPressA?.();
                 }}
-                className="w-10 h-10 rounded-full bg-[#8e1b3e] active:bg-[#68112c] shadow-[2px_4px_6px_rgba(0,0,0,0.6),inset_0_1px_2px_rgba(255,255,255,0.3)] border border-[#520a20] active:translate-y-0.5 active:shadow-[1px_2px_3px_rgba(0,0,0,0.6)] transition-all flex items-center justify-center cursor-pointer"
+                className="w-10 h-10 rounded-full bg-[#1e88e5] active:bg-[#1565c0] shadow-[2px_4px_6px_rgba(0,0,0,0.6),inset_0_1px_2px_rgba(255,255,255,0.3)] border border-[#520a20] active:translate-y-0.5 active:shadow-[1px_2px_3px_rgba(0,0,0,0.6)] transition-all flex items-center justify-center cursor-pointer"
               >
                 <div className="w-7 h-7 rounded-full bg-gradient-to-br from-white/20 to-transparent" />
               </button>
-              <span className="text-[11px] font-black mt-1 font-mono text-neutral-800 rotate-25">
+              <span className="text-[11px] font-black mt-1 font-mono text-neutral-800">
                 A
               </span>
             </div>
@@ -260,7 +260,7 @@ export const GameBoyCase: React.FC<GameBoyCaseProps> = ({
 
         {/* Select & Start Rubber Buttons + Bottom Right Speaker Slits */}
         <div className="mt-8 flex items-end justify-between px-6">
-          <div className="flex gap-4 -rotate-25">
+          <div className="flex gap-4">
             <div className="flex flex-col items-center">
               <button
                 onClick={() => {
@@ -269,7 +269,7 @@ export const GameBoyCase: React.FC<GameBoyCaseProps> = ({
                 }}
                 className="w-11 h-3.5 bg-[#69727d] rounded-full shadow-[0_2px_3px_rgba(0,0,0,0.5),inset_0_1px_1px_rgba(255,255,255,0.3)] border border-[#444a52] active:translate-y-px cursor-pointer"
               />
-              <span className="text-[9px] font-black text-neutral-700 tracking-wider mt-1 rotate-25 font-mono">
+              <span className="text-[9px] font-black text-neutral-700 tracking-wider mt-1 font-mono">
                 SELECT
               </span>
             </div>
@@ -282,14 +282,14 @@ export const GameBoyCase: React.FC<GameBoyCaseProps> = ({
                 }}
                 className="w-11 h-3.5 bg-[#69727d] rounded-full shadow-[0_2px_3px_rgba(0,0,0,0.5),inset_0_1px_1px_rgba(255,255,255,0.3)] border border-[#444a52] active:translate-y-px cursor-pointer"
               />
-              <span className="text-[9px] font-black text-neutral-700 tracking-wider mt-1 rotate-25 font-mono">
+              <span className="text-[9px] font-black text-neutral-700 tracking-wider mt-1 font-mono">
                 START
               </span>
             </div>
           </div>
 
           {/* Speaker Slits */}
-          <div className="flex gap-2 rotate-[-30deg] mb-1">
+          <div className="flex gap-2 mb-1">
             <div className="w-1.5 h-12 bg-black/40 rounded-full" />
             <div className="w-1.5 h-12 bg-black/40 rounded-full" />
             <div className="w-1.5 h-12 bg-black/40 rounded-full" />

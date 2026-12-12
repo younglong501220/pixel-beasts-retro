@@ -1,10 +1,10 @@
-import { Pokemon, PokemonType, PaletteTheme, ScreenPalette } from '../types/pokemon';
+import { Beast, ElementType, PaletteTheme, ScreenPalette } from '../types/beast';
 
-export const STARTERS: Record<string, Pokemon> = {
-  charmander: {
-    id: 'charmander',
-    name: '小火龍',
-    nameEn: 'Charmander',
+export const STARTERS: Record<string, Beast> = {
+  embertail: {
+    id: 'embertail',
+    name: '焰尾狐',
+    nameEn: 'Embertail',
     sprite: '🔥',
     type: 'FIRE',
     typeLabel: '🔥 火屬性',
@@ -13,11 +13,11 @@ export const STARTERS: Record<string, Pokemon> = {
     atk: 10,
     def: 8,
     speed: 12,
-    description: '尾巴上的火焰象徵著它的生命力與熱情。擅長熾熱的火屬性特攻！',
+    description: '蓬鬆尾巴末端燃著小火苗，興奮時會變成金色火焰。擅長火屬性特攻！',
     moves: [
       {
         id: 'scratch',
-        name: '抓 (普)',
+        name: '爪擊 (普)',
         type: 'NORMAL',
         typeLabel: '一般',
         pwr: 8,
@@ -26,20 +26,20 @@ export const STARTERS: Record<string, Pokemon> = {
       },
       {
         id: 'ember',
-        name: '火花 (火)',
+        name: '火星彈 (火)',
         type: 'FIRE',
         typeLabel: '火系特攻',
         pwr: 13,
         accuracy: 100,
         isSpecial: true,
-        description: '噴射出高熱火花！對草系、冰系、蟲系與鋼系效果絕佳！',
+        description: '噴射出高熱火星彈！對草系、冰系、蟲系與鋼系屬性剋制！',
       },
     ],
   },
-  squirtle: {
-    id: 'squirtle',
-    name: '傑尼龜',
-    nameEn: 'Squirtle',
+  bubblenewt: {
+    id: 'bubblenewt',
+    name: '泡泡螈',
+    nameEn: 'Bubblenewt',
     sprite: '💧',
     type: 'WATER',
     typeLabel: '💧 水屬性',
@@ -48,33 +48,33 @@ export const STARTERS: Record<string, Pokemon> = {
     atk: 9,
     def: 11,
     speed: 9,
-    description: '甲殼堅硬沉穩，能從嘴裡噴出強烈的水流衝擊！',
+    description: '皮膚總覆著一層泡泡，能把泡泡壓縮成強力水柱射出！',
     moves: [
       {
         id: 'tackle_s',
-        name: '撞擊 (普)',
+        name: '衝撞 (普)',
         type: 'NORMAL',
         typeLabel: '一般',
         pwr: 7,
         accuracy: 100,
-        description: '用整個身體猛烈撞擊對手。',
+        description: '用整個身體猛烈衝撞對手。',
       },
       {
         id: 'water_gun',
-        name: '水槍 (水)',
+        name: '泡泡噴射 (水)',
         type: 'WATER',
         typeLabel: '水系特攻',
         pwr: 14,
         accuracy: 100,
         isSpecial: true,
-        description: '噴射高壓水柱！對火系、地面系、岩石系效果絕佳！',
+        description: '噴射高壓水柱！對火系、地面系、岩石系屬性剋制！',
       },
     ],
   },
-  bulbasaur: {
-    id: 'bulbasaur',
-    name: '妙蛙種子',
-    nameEn: 'Bulbasaur',
+  mossback: {
+    id: 'mossback',
+    name: '苔背獸',
+    nameEn: 'Mossback',
     sprite: '🍃',
     type: 'GRASS',
     typeLabel: '🍃 草屬性',
@@ -83,11 +83,11 @@ export const STARTERS: Record<string, Pokemon> = {
     atk: 9,
     def: 9,
     speed: 10,
-    description: '背上背著神奇的植物種子，與身體一同健康成長。',
+    description: '背甲長滿柔軟青苔，曬太陽時會慢慢開出小花。',
     moves: [
       {
         id: 'tackle_b',
-        name: '撞擊 (普)',
+        name: '衝撞 (普)',
         type: 'NORMAL',
         typeLabel: '一般',
         pwr: 7,
@@ -96,22 +96,22 @@ export const STARTERS: Record<string, Pokemon> = {
       },
       {
         id: 'vine_whip',
-        name: '藤鞭 (草)',
+        name: '藤蔓抽打 (草)',
         type: 'GRASS',
         typeLabel: '草系特攻',
         pwr: 14,
         accuracy: 100,
         isSpecial: true,
-        description: '揮舞兩條強韌藤鞭！對水系、地面系、岩石系造成雙倍痛擊！',
+        description: '揮舞兩條強韌藤蔓抽打！對水系、地面系、岩石系造成雙倍痛擊！',
       },
     ],
   },
 };
 
-export const BROCK_GEODUDE: Pokemon = {
-  id: 'geodude',
-  name: '館主小剛的小拳石',
-  nameEn: 'Geodude',
+export const BROCK_GEODUDE: Beast = {
+  id: 'pebblor',
+  name: '館長岩叔的礫石怪',
+  nameEn: 'Pebblor',
   sprite: '🪨',
   type: 'ROCK',
   typeLabel: '🪨 岩石屬性',
@@ -120,11 +120,11 @@ export const BROCK_GEODUDE: Pokemon = {
   atk: 8,
   def: 12,
   speed: 6,
-  description: '深灰道館的岩石護衛，擁有堅若磐石的抗火防禦力！',
+  description: '灰岩試煉館的岩石護衛，擁有堅若磐石的抗火防禦力！',
   moves: [
     {
       id: 'rock_throw',
-      name: '落石 (岩)',
+      name: '碎石投擲 (岩)',
       type: 'ROCK',
       typeLabel: '岩石',
       pwr: 12,
@@ -133,7 +133,7 @@ export const BROCK_GEODUDE: Pokemon = {
     },
     {
       id: 'tackle_g',
-      name: '撞擊 (普)',
+      name: '衝撞 (普)',
       type: 'NORMAL',
       typeLabel: '一般',
       pwr: 7,
@@ -143,10 +143,10 @@ export const BROCK_GEODUDE: Pokemon = {
   ],
 };
 
-export const RIVAL_CHARIZARD: Pokemon = {
-  id: 'charizard',
-  name: '小茂的噴火龍',
-  nameEn: 'Charizard',
+export const RIVAL_CHARIZARD: Beast = {
+  id: 'pyrowyrm',
+  name: '阿凱的熾翼龍',
+  nameEn: 'Pyrowyrm',
   sprite: '🐉',
   type: 'FIRE',
   typeLabel: '🔥 火 / 飛行',
@@ -156,11 +156,11 @@ export const RIVAL_CHARIZARD: Pokemon = {
   atk: 12,
   def: 10,
   speed: 14,
-  description: '宿敵小茂培育的終極王牌！口吐炙熱烈焰，咆哮震徹石英高原！',
+  description: '宿敵阿凱培育的終極王牌！雙翼燃燒烈焰，咆哮響徹星石高原！',
   moves: [
     {
       id: 'fire_spin',
-      name: '火焰漩渦 (火)',
+      name: '烈焰旋風 (火)',
       type: 'FIRE',
       typeLabel: '火系',
       pwr: 11,
@@ -170,7 +170,7 @@ export const RIVAL_CHARIZARD: Pokemon = {
     },
     {
       id: 'wing_attack',
-      name: '翅膀攻擊 (飛)',
+      name: '翼刃俯衝 (飛)',
       type: 'FLYING',
       typeLabel: '飛行',
       pwr: 10,
@@ -179,20 +179,20 @@ export const RIVAL_CHARIZARD: Pokemon = {
     },
     {
       id: 'fire_blast',
-      name: '大字爆炎 (火)',
+      name: '烈焰星爆 (火)',
       type: 'FIRE',
       typeLabel: '火系終極',
       pwr: 16,
       accuracy: 85,
       isSpecial: true,
-      description: '灼熱的五芒星大字火，對草系造成毀滅性重創！',
+      description: '凝聚成星形的烈焰爆炸，對草系造成毀滅性重創！',
     },
   ],
 };
 
 // Type Matchup Matrix (Attacker Row -> Defender Column multiplier)
 // Attacker -> Defender
-export const TYPE_CHART: Partial<Record<PokemonType, Partial<Record<PokemonType, number>>>> = {
+export const TYPE_CHART: Partial<Record<ElementType, Partial<Record<ElementType, number>>>> = {
   NORMAL: {
     ROCK: 0.5,
     STEEL: 0.5,
@@ -309,7 +309,7 @@ export const TYPE_CHART: Partial<Record<PokemonType, Partial<Record<PokemonType,
   },
 };
 
-export function getTypeMultiplier(atkType: PokemonType, defType: PokemonType, secondaryDefType?: PokemonType): number {
+export function getTypeMultiplier(atkType: ElementType, defType: ElementType, secondaryDefType?: ElementType): number {
   const chartRow = TYPE_CHART[atkType];
   const primaryMult = chartRow?.[defType] ?? 1.0;
   let secondaryMult = 1.0;
@@ -320,10 +320,10 @@ export function getTypeMultiplier(atkType: PokemonType, defType: PokemonType, se
 }
 
 export const SCREEN_PALETTES: Record<ScreenPalette, PaletteTheme> = {
-  dmg: {
-    id: 'dmg',
-    name: '1989 DMG 原版青豆綠',
-    description: '最經典的原版 Game Boy 點陣液晶綠色色調',
+  pea: {
+    id: 'pea',
+    name: '青豆綠',
+    description: '經典點陣液晶綠色色調',
     bg: '#8b956d',
     screenBg: '#9bbc0f',
     screenDark: '#0f380f',
@@ -331,10 +331,10 @@ export const SCREEN_PALETTES: Record<ScreenPalette, PaletteTheme> = {
     screenLight: '#8bac0f',
     screenHighlight: '#c4d728',
   },
-  pocket: {
-    id: 'pocket',
-    name: '1996 Pocket 高對比灰階',
-    description: 'Game Boy Pocket 經典黑白灰階液晶',
+  mono: {
+    id: 'mono',
+    name: '高對比灰階',
+    description: '黑白灰階液晶',
     bg: '#b8b8b8',
     screenBg: '#e6e6e6',
     screenDark: '#1a1a1a',
@@ -342,10 +342,10 @@ export const SCREEN_PALETTES: Record<ScreenPalette, PaletteTheme> = {
     screenLight: '#b0b0b0',
     screenHighlight: '#ffffff',
   },
-  color: {
-    id: 'color',
-    name: '1998 GBC 復古彩色',
-    description: 'Game Boy Color 初代繽紛掌機色澤',
+  vivid: {
+    id: 'vivid',
+    name: '復古彩色',
+    description: '繽紛的彩色掌機色澤',
     bg: '#4d2d7d',
     screenBg: '#99e2b4',
     screenDark: '#033f63',
@@ -353,10 +353,10 @@ export const SCREEN_PALETTES: Record<ScreenPalette, PaletteTheme> = {
     screenLight: '#78c6a3',
     screenHighlight: '#c7f9cc',
   },
-  crimson: {
-    id: 'crimson',
-    name: '1996 紅版專用 Crimson',
-    description: '熱血噴火龍紅版液晶限定塗裝',
+  ember: {
+    id: 'ember',
+    name: '熱血紅 Crimson',
+    description: '熱血紅色液晶塗裝',
     bg: '#992222',
     screenBg: '#fcd5ce',
     screenDark: '#38040e',

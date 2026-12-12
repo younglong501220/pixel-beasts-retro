@@ -20,33 +20,33 @@ interface Question {
 const QUIZ_QUESTIONS: Question[] = [
   {
     id: 1,
-    question: '傑尼龜使用【水槍】攻擊小火龍，傷害倍率是多少？',
+    question: '泡泡螈使用【泡泡噴射】攻擊焰尾狐，傷害倍率是多少？',
     attacker: '💧 水屬性',
     defender: '🔥 火屬性',
     options: [
-      { text: '0.5x (效果不好)', mult: 0.5, isCorrect: false },
+      { text: '0.5x (被抵抗)', mult: 0.5, isCorrect: false },
       { text: '1.0x (一般傷害)', mult: 1.0, isCorrect: false },
-      { text: '2.0x (效果絕佳！)', mult: 2.0, isCorrect: true },
+      { text: '2.0x (屬性剋制！)', mult: 2.0, isCorrect: true },
       { text: '0x (完全無效)', mult: 0, isCorrect: false },
     ],
-    explanation: '水剋火！水屬性招式對火屬性寶可夢造成 2.0 倍效果絕佳傷害！',
+    explanation: '水剋火！水屬性招式對火屬性靈獸造成 2.0 倍屬性剋制傷害！',
   },
   {
     id: 2,
-    question: '小火龍若直接對岩石系【小拳石】使用【火花】，會發生什麼事？',
+    question: '焰尾狐若直接對岩石系【礫石怪】使用【火星彈】，會發生什麼事？',
     attacker: '🔥 火屬性',
     defender: '🪨 岩石屬性',
     options: [
       { text: '造成 2.0 倍爆擊', mult: 2.0, isCorrect: false },
-      { text: '效果不好，傷害減半 (0.5x)', mult: 0.5, isCorrect: true },
+      { text: '被抵抗，傷害減半 (0.5x)', mult: 0.5, isCorrect: true },
       { text: '完全無法命中 (0x)', mult: 0, isCorrect: false },
       { text: '造成 1.5 倍傷害', mult: 1.5, isCorrect: false },
     ],
-    explanation: '岩石抗火！火屬性打在岩石系身上僅有 0.5 倍傷害，效果不理想。',
+    explanation: '岩石抗火！火屬性打在岩石系身上僅有 0.5 倍傷害，被抵抗了。',
   },
   {
     id: 3,
-    question: '妙蛙種子的【藤鞭】(草系) 攻擊水系或岩石系，效果如何？',
+    question: '苔背獸的【藤蔓抽打】(草系) 攻擊水系或岩石系，效果如何？',
     attacker: '🍃 草屬性',
     defender: '💧 水 / 🪨 岩',
     options: [
@@ -55,33 +55,33 @@ const QUIZ_QUESTIONS: Question[] = [
       { text: '無效打擊', mult: 0, isCorrect: false },
       { text: '1.0x 普攻', mult: 1.0, isCorrect: false },
     ],
-    explanation: '草系同時剋制水系、岩石系與地面系！藤鞭能輕鬆造成 2.0 倍重擊！',
+    explanation: '草系同時剋制水系、岩石系與地面系！藤蔓抽打能輕鬆造成 2.0 倍重擊！',
   },
   {
     id: 4,
-    question: '小火龍在月見山習得【水流尾】(水系)，拿來打宿敵的【噴火龍】(火系)：',
+    question: '焰尾狐在月影洞窟習得【浪花尾擊】(水系)，拿來打宿敵的【熾翼龍】(火系)：',
     attacker: '💧 水屬性',
-    defender: '🔥 噴火龍',
+    defender: '🔥 熾翼龍',
     options: [
-      { text: '2.0x 效果絕佳！', mult: 2.0, isCorrect: true },
-      { text: '0.5x 效果不理想', mult: 0.5, isCorrect: false },
+      { text: '2.0x 屬性剋制！', mult: 2.0, isCorrect: true },
+      { text: '0.5x 被抵抗了', mult: 0.5, isCorrect: false },
       { text: '1.0x 一般傷害', mult: 1.0, isCorrect: false },
       { text: '招式反彈自傷', mult: 0, isCorrect: false },
     ],
-    explanation: '噴火龍具備火屬性，水流尾能命中火系弱點，造成 2.0 倍致命傷！',
+    explanation: '熾翼龍具備火屬性，浪花尾擊能命中火系弱點，造成 2.0 倍致命傷！',
   },
   {
     id: 5,
-    question: '小火龍特訓學會的鋼系招式【金屬爪】，對岩石系小拳石效果如何？',
+    question: '焰尾狐特訓學會的鋼系招式【鋼鐵利爪】，對岩石系礫石怪效果如何？',
     attacker: '⚔️ 鋼屬性',
     defender: '🪨 岩石屬性',
     options: [
       { text: '0.5x 被岩石吸收', mult: 0.5, isCorrect: false },
-      { text: '2.0x 效果絕佳，劈開防禦！', mult: 2.0, isCorrect: true },
+      { text: '2.0x 屬性剋制，劈開防禦！', mult: 2.0, isCorrect: true },
       { text: '1.0x 一般打擊', mult: 1.0, isCorrect: false },
       { text: '命中率歸零', mult: 0, isCorrect: false },
     ],
-    explanation: '鋼系剋制岩石、冰與妖精！金屬爪能精準劈碎小拳石的高防禦！',
+    explanation: '鋼系剋制岩石、冰與妖精！鋼鐵利爪能精準劈碎礫石怪的高防禦！',
   },
 ];
 
@@ -147,7 +147,7 @@ export const QuizModal: React.FC<QuizModalProps> = ({ isOpen, onClose, onRewardP
               <h2 className="font-bold text-sm text-neutral-100">
                 屬性相剋博士檢定考
               </h2>
-              <p className="text-[11px] text-neutral-400">測驗你對寶可夢屬性特性的瞭解</p>
+              <p className="text-[11px] text-neutral-400">測驗你對靈獸屬性特性的瞭解</p>
             </div>
           </div>
           <button
@@ -250,15 +250,15 @@ export const QuizModal: React.FC<QuizModalProps> = ({ isOpen, onClose, onRewardP
                 <div className="p-3.5 bg-emerald-950/40 border border-emerald-700/60 rounded-lg text-xs text-emerald-300 space-y-2">
                   <div className="flex items-center justify-center gap-1.5 font-bold text-sm">
                     <Sparkles className="w-4 h-4 text-amber-400" />
-                    太神了！大木博士頒發【屬性大師】榮譽！
+                    太神了！楓葉博士頒發【屬性大師】榮譽！
                   </div>
-                  <p className="text-neutral-300">你對屬性相剋了然於胸，獲得額外獎勵 2 瓶傷藥！</p>
+                  <p className="text-neutral-300">你對屬性相剋了然於胸，獲得額外獎勵 2 瓶療傷草！</p>
                   {!hasClaimedReward ? (
                     <button
                       onClick={handleClaim}
                       className="px-4 py-1.5 bg-amber-500 hover:bg-amber-400 text-neutral-950 font-bold rounded text-xs transition-colors cursor-pointer"
                     >
-                      領取 2 瓶傷藥 🎒
+                      領取 2 瓶療傷草 🎒
                     </button>
                   ) : (
                     <span className="inline-block text-xs text-amber-400 font-medium">✓ 已領取獎勵！</span>
@@ -266,7 +266,7 @@ export const QuizModal: React.FC<QuizModalProps> = ({ isOpen, onClose, onRewardP
                 </div>
               ) : (
                 <div className="p-3 bg-neutral-950 rounded border border-neutral-800 text-xs text-neutral-300">
-                  再接再厲！複習屬性速查表後再次挑戰，滿分可獲得傷藥獎勵喔！
+                  再接再厲！複習屬性速查表後再次挑戰，滿分可獲得療傷草獎勵喔！
                 </div>
               )}
 

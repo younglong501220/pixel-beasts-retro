@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { X, Search, Shield, Swords, Info, Award } from 'lucide-react';
-import { PokemonType } from '../types/pokemon';
-import { TYPE_CHART, getTypeMultiplier } from '../data/pokemonData';
+import { ElementType } from '../types/beast';
+import { TYPE_CHART, getTypeMultiplier } from '../data/beastData';
 import { sound } from '../utils/audio';
 
 interface TypeChartModalProps {
@@ -9,7 +9,7 @@ interface TypeChartModalProps {
   onClose: () => void;
 }
 
-const ALL_TYPES: { type: PokemonType; label: string; icon: string; bg: string }[] = [
+const ALL_TYPES: { type: ElementType; label: string; icon: string; bg: string }[] = [
   { type: 'NORMAL', label: '一般', icon: '⚪', bg: 'bg-stone-500' },
   { type: 'FIRE', label: '火', icon: '🔥', bg: 'bg-red-500' },
   { type: 'WATER', label: '水', icon: '💧', bg: 'bg-blue-500' },
@@ -27,8 +27,8 @@ const ALL_TYPES: { type: PokemonType; label: string; icon: string; bg: string }[
 ];
 
 export const TypeChartModal: React.FC<TypeChartModalProps> = ({ isOpen, onClose }) => {
-  const [selectedAtk, setSelectedAtk] = useState<PokemonType>('WATER');
-  const [selectedDef, setSelectedDef] = useState<PokemonType>('FIRE');
+  const [selectedAtk, setSelectedAtk] = useState<ElementType>('WATER');
+  const [selectedDef, setSelectedDef] = useState<ElementType>('FIRE');
 
   if (!isOpen) return null;
 
@@ -37,13 +37,13 @@ export const TypeChartModal: React.FC<TypeChartModalProps> = ({ isOpen, onClose 
   let resultDescription = '';
   let resultClass = '';
   if (currentMult >= 2.0) {
-    resultDescription = '💥 效果絕佳！造成 2.0 倍致命剋制傷害！';
+    resultDescription = '💥 屬性剋制！造成 2.0 倍致命剋制傷害！';
     resultClass = 'text-emerald-400 bg-emerald-950/60 border-emerald-500/40';
   } else if (currentMult === 0) {
     resultDescription = '⛔ 完全無效！攻擊被免疫（0 倍傷害）！';
     resultClass = 'text-rose-400 bg-rose-950/60 border-rose-500/40';
   } else if (currentMult < 1.0) {
-    resultDescription = '🛡️ 效果不理想...造成 0.5 倍減半抗性傷害。';
+    resultDescription = '🛡️ 被抵抗了...造成 0.5 倍減半抗性傷害。';
     resultClass = 'text-amber-400 bg-amber-950/60 border-amber-500/40';
   } else {
     resultDescription = '⚔️ 一般傷害，造成標準 1.0 倍效果。';
@@ -59,12 +59,12 @@ export const TypeChartModal: React.FC<TypeChartModalProps> = ({ isOpen, onClose 
             <span className="text-xl">📖</span>
             <div>
               <h2 className="font-bold text-base text-neutral-100 flex items-center gap-2">
-                寶可夢屬性相剋速查寶典
+                靈獸屬性相剋速查寶典
                 <span className="text-xs px-2 py-0.5 rounded bg-emerald-950 text-emerald-400 border border-emerald-800">
-                  Gen 1-2 經典標準
+                  元素相剋表
                 </span>
               </h2>
-              <p className="text-xs text-neutral-400">掌握屬性剋制，就是戰勝道館館主與聯盟冠軍的關鍵！</p>
+              <p className="text-xs text-neutral-400">掌握屬性剋制，就是戰勝試煉館館長與聯盟冠軍的關鍵！</p>
             </div>
           </div>
           <button
@@ -117,7 +117,7 @@ export const TypeChartModal: React.FC<TypeChartModalProps> = ({ isOpen, onClose 
               {/* Defender selection */}
               <div>
                 <label className="block text-xs font-medium text-neutral-300 mb-1.5">
-                  2. 選擇防守寶可夢屬性 (Defending Target):
+                  2. 選擇防守靈獸屬性 (Defending Target):
                 </label>
                 <div className="grid grid-cols-4 gap-1.5 max-h-36 overflow-y-auto p-1 bg-neutral-900 rounded border border-neutral-800">
                   {ALL_TYPES.map((t) => (
@@ -160,7 +160,7 @@ export const TypeChartModal: React.FC<TypeChartModalProps> = ({ isOpen, onClose 
           <div className="space-y-2">
             <h3 className="text-xs font-bold uppercase tracking-wider text-neutral-300 flex items-center gap-1.5">
               <Shield className="w-4 h-4 text-emerald-400" />
-              初代禦三家核心相生相剋循環
+              初代初始夥伴核心相生相剋循環
             </h3>
             <div className="grid grid-cols-3 gap-3">
               <div className="p-3 rounded-lg bg-red-950/30 border border-red-800/40 text-center">
@@ -206,12 +206,12 @@ export const TypeChartModal: React.FC<TypeChartModalProps> = ({ isOpen, onClose 
             </div>
             <ul className="list-disc list-inside space-y-1 text-neutral-400">
               <li>
-                <strong className="text-neutral-200">深灰道館（小拳石 🪨）：</strong>
-                岩石系抵抗一般與火系。選水槍（傑尼龜）或藤鞭（妙蛙種子）可直破防禦！選小火龍請探訪月見山取得水之石或研習鋼系金屬爪。
+                <strong className="text-neutral-200">灰岩試煉館（礫石怪 🪨）：</strong>
+                岩石系抵抗一般與火系。選泡泡噴射（泡泡螈）或藤蔓抽打（苔背獸）可直破防禦！選焰尾狐請探訪月影洞窟取得潮汐晶石或研習鋼系鋼鐵利爪。
               </li>
               <li>
-                <strong className="text-neutral-200">石英高原（噴火龍 🔥）：</strong>
-                火屬性王牌，小心烈焰渦流與大字爆炎！善用水屬性特攻造成 2.0 倍致命傷，適時調配傷藥回復體力。
+                <strong className="text-neutral-200">星石高原（熾翼龍 🔥）：</strong>
+                火屬性王牌，小心烈焰旋風與烈焰星爆！善用水屬性特攻造成 2.0 倍致命傷，適時調配療傷草回復體力。
               </li>
             </ul>
           </div>

@@ -1,4 +1,4 @@
-export type PokemonType =
+export type ElementType =
   | 'NORMAL'
   | 'FIRE'
   | 'WATER'
@@ -21,7 +21,7 @@ export type PokemonType =
 export interface Move {
   id: string;
   name: string;
-  type: PokemonType;
+  type: ElementType;
   typeLabel: string;
   pwr: number;
   accuracy: number;
@@ -29,14 +29,14 @@ export interface Move {
   isSpecial?: boolean;
 }
 
-export interface Pokemon {
+export interface Beast {
   id: string;
   name: string;
   nameEn: string;
   sprite: string;
-  type: PokemonType;
+  type: ElementType;
   typeLabel: string;
-  secondaryType?: PokemonType;
+  secondaryType?: ElementType;
   maxHp: number;
   hp: number;
   atk: number;
@@ -48,9 +48,9 @@ export interface Pokemon {
 
 export type GameStage =
   | 'TITLE'
-  | 'STAGE_1_OAK'
+  | 'STAGE_1_LAB'
   | 'STAGE_2_GYM'
-  | 'STAGE_2_MT_MOON'
+  | 'STAGE_2_CAVE'
   | 'STAGE_2_TRAINING'
   | 'STAGE_3_CHAMPION'
   | 'HALL_OF_FAME'
@@ -64,7 +64,7 @@ export interface ActionButtonConfig {
   onClick: () => void;
 }
 
-export type ScreenPalette = 'dmg' | 'pocket' | 'color' | 'crimson';
+export type ScreenPalette = 'pea' | 'mono' | 'vivid' | 'ember';
 
 export interface PaletteTheme {
   id: ScreenPalette;

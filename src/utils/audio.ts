@@ -1,6 +1,6 @@
 /**
- * Web Audio API - Authentic 1996 8-Bit Synthesizer Engine
- * Recreates the Game Boy DMG sound channels: Pulse/Square 1, Pulse/Square 2, Wave/Triangle, Noise
+ * Web Audio API - 8-Bit Synthesizer Engine
+ * Emulates classic 4-channel handheld sound: Pulse/Square 1, Pulse/Square 2, Wave/Triangle, Noise
  */
 
 class SoundEngine {
@@ -93,7 +93,7 @@ class SoundEngine {
     setTimeout(() => this.playTone(110, 'sawtooth', 0.12, 0.2), 70);
   }
 
-  // 4. Super Effective hit (效果絕佳) - Cascading bright square chords
+  // 4. Super Effective hit (屬性剋制) - Cascading bright square chords
   public sfxSuperEffective() {
     const notes = [523.25, 659.25, 783.99, 1046.5]; // C5, E5, G5, C6
     notes.forEach((freq, idx) => {
@@ -101,13 +101,13 @@ class SoundEngine {
     });
   }
 
-  // 5. Not Very Effective hit (效果不理想) - Low muffled rumble
+  // 5. Not Very Effective hit (被抵抗了) - Low muffled rumble
   public sfxNotEffective() {
     this.playTone(130, 'triangle', 0.28, 0.25);
     setTimeout(() => this.playTone(95, 'sawtooth', 0.15, 0.18), 60);
   }
 
-  // 6. Potion healing chime (使用傷藥)
+  // 6. Potion healing chime (使用療傷草)
   public sfxHeal() {
     const notes = [392.0, 523.25, 659.25, 783.99]; // G4, C5, E5, G5
     notes.forEach((freq, idx) => {
@@ -115,16 +115,16 @@ class SoundEngine {
     });
   }
 
-  // 7. Victory Fanfare (經典道館/冠軍勝利號角)
+  // 7. Victory fanfare (original)
   public sfxVictory() {
-    const notes = [523.25, 523.25, 523.25, 523.25, 659.25, 587.33, 659.25, 783.99];
+    const notes = [523.25, 659.25, 587.33, 698.46, 659.25, 783.99, 880.0, 1046.5]; // original rising fanfare
     const times = [0, 0.09, 0.18, 0.27, 0.42, 0.58, 0.72, 0.92];
     notes.forEach((freq, idx) => {
       this.playTone(freq, 'square', 0.16, 0.22, times[idx]);
     });
   }
 
-  // 8. Badge acquisition fanfare (獲得灰色徽章)
+  // 8. Badge acquisition fanfare (獲得岩紋徽章)
   public sfxBadgeObtained() {
     const notes = [440, 554.37, 659.25, 880];
     notes.forEach((freq, idx) => {
@@ -132,7 +132,7 @@ class SoundEngine {
     });
   }
 
-  // 9. Defeat / fainting sound (戰敗眼前一片漆黑)
+  // 9. Defeat / fainting sound (戰敗體力耗盡)
   public sfxDefeat() {
     const notes = [330, 311.13, 293.66, 277.18, 220];
     notes.forEach((freq, idx) => {

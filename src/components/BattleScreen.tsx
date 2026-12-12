@@ -1,12 +1,12 @@
 import React from 'react';
-import { ActionButtonConfig, PaletteTheme, Pokemon } from '../types/pokemon';
+import { ActionButtonConfig, PaletteTheme, Beast } from '../types/beast';
 import { sound } from '../utils/audio';
 
 interface BattleScreenProps {
   locationTitle: string;
   potions: number;
-  playerMon: Pokemon | null;
-  enemyMon: Pokemon | null;
+  playerMon: Beast | null;
+  enemyMon: Beast | null;
   dialogText: string;
   buttons: ActionButtonConfig[];
   theme: PaletteTheme;
@@ -75,21 +75,21 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
         <div className="flex items-center gap-2 shrink-0">
           {gymBadges.length > 0 && (
             <span
-              title="已獲得深灰道館：灰色徽章"
+              title="已獲得灰岩試煉館：岩紋徽章"
               className="text-[10px] font-extrabold px-1.5 py-0.5 rounded border flex items-center gap-1"
               style={{
                 backgroundColor: theme.screenBg,
                 borderColor: theme.screenDark,
               }}
             >
-              🏅 灰色徽章
+              🏅 岩紋徽章
             </span>
           )}
 
           <button
             onClick={onUsePotionQuick}
             disabled={potions <= 0 || !playerMon || playerMon.hp >= playerMon.maxHp}
-            title={playerMon && playerMon.hp < playerMon.maxHp ? '點擊使用傷藥回復 18 HP' : '傷藥儲備'}
+            title={playerMon && playerMon.hp < playerMon.maxHp ? '點擊使用療傷草回復 18 HP' : '療傷草儲備'}
             className="text-[11px] font-bold px-1.5 py-0.5 rounded border transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed hover:brightness-110 active:translate-y-px"
             style={{
               backgroundColor: theme.screenBg,
@@ -97,7 +97,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
               color: theme.screenDark,
             }}
           >
-            🎒 傷藥: {potions}
+            🎒 療傷草: {potions}
           </button>
         </div>
       </div>
@@ -178,7 +178,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
               </div>
             </>
           ) : (
-            /* Professor Oak / NPC stage */
+            /* Professor / NPC stage */
             <div className="flex items-center gap-2">
               <div
                 className="px-2 py-1 text-xs font-bold rounded border-2 shadow-xs"
@@ -187,7 +187,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
                   borderColor: theme.screenDark,
                 }}
               >
-                大木研究所
+                楓葉研究所
               </div>
               <div className="text-5xl animate-idle">👴</div>
             </div>
@@ -261,7 +261,7 @@ export const BattleScreen: React.FC<BattleScreenProps> = ({
                   borderColor: theme.screenDark,
                 }}
               >
-                新人訓練家
+                新人馴獸師
               </div>
             </div>
           )}
