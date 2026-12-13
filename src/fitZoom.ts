@@ -38,10 +38,12 @@ function apply() {
   const landscape = vw > vh;
   const keepH = keeps.length && !landscape ? Math.max(0, r.top - firstTop) : stickyHeight();
   const availH = vh - keepH - 12;
-  const availW = vw - 4;
-  let z = Math.min(1, availH / Math.max(1, r.height), availW / Math.max(1, r.width));
+  const availW = vw - 20;
+  // data-fit-max 可允許放大（例如裝置畫面原本太小），預設最多 1（只縮不放）
+  const maxZ = parseFloat(block.dataset.fitMax || '1') || 1;
+  let z = Math.min(maxZ, availH / Math.max(1, r.height), availW / Math.max(1, r.width));
   z = Math.max(MIN_ZOOM, z);
-  const next = z > 0.985 ? '' : String(px(z));
+  const next = Math.abs(z - 1) < 0.015 ? '' : String(px(z));
   // 縮放時把寬度固定成原本的寬度，內容排版才會跟著等比例縮小（不然會被撐寬變高）
   if (next) {
     block.style.width = `${px(r.width)}px`;
