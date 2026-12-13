@@ -35,7 +35,7 @@ export const HandheldCase: React.FC<HandheldCaseProps> = ({
   onPressB,
 }) => {
   return (
-    <div className="w-full max-w-[460px] mx-auto select-none">
+    <div data-fit="block" className="w-full max-w-[460px] mx-auto select-none">
       {/* Top Accessory Quick Controls Bar */}
       <div className="flex items-center justify-between gap-2 px-2 py-2 mb-2 text-xs text-neutral-400">
         <div className="flex items-center gap-1.5">

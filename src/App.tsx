@@ -691,7 +691,7 @@ export default function App() {
   return (
     <main className="min-h-screen bg-[#111317] text-neutral-100 flex flex-col justify-between py-4 px-2 sm:px-4">
       {/* Top Bar Contract (3 zones) */}
-      <header className="w-full max-w-4xl mx-auto flex items-center justify-between px-4 py-2.5 border-b border-neutral-800 text-xs">
+      <header data-fit="keep" className="w-full max-w-4xl mx-auto flex items-center justify-between px-4 py-2.5 border-b border-neutral-800 text-xs">
         {/* Zone 1: Single text element wordmark */}
         <span className="font-bold text-sm tracking-tight text-neutral-100 flex items-center gap-1.5 font-mono">
           <span className="text-base">🎮</span>
