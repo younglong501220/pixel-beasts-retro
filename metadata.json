@@ -1,6 +1,0 @@
-{
-  "name": "像素靈獸：元素相剋大冒險",
-  "description": "原創復古掌機風格的靈獸元素相剋冒險遊戲，具備 8-Bit 晶片音效、完整關卡相剋戰鬥與榮耀殿堂登錄。",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
